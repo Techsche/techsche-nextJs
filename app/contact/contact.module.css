@@ -1,0 +1,124 @@
+.page { background: var(--color-neutral-50); color: var(--color-ink); min-height: 100vh; }
+
+/* ---------- Hero: white, with a faint map-grid background ---------- */
+.hero {
+  background-color: var(--color-white);
+  background-image:
+    linear-gradient(var(--color-neutral-100) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-neutral-100) 1px, transparent 1px);
+  background-size: 44px 44px;
+  border-bottom: 1px solid var(--color-neutral-100);
+  padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+}
+.heroInner { max-width: 1120px; margin: 0 auto; display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .heroInner { grid-template-columns: 1.05fr .95fr; gap: 3rem; } }
+.heroText { animation: rise .7s ease both; }
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; font-weight: 700;
+  color: var(--color-brand-dark); margin: 0 0 1rem; display: inline-flex; align-items: center; gap: .6rem; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--color-brand); }
+.hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.06; margin: 0 0 1.1rem;
+  letter-spacing: -.02em; font-weight: 800; }
+.lead { max-width: 52ch; font-size: 1.1rem; line-height: 1.7; margin: 0 0 1.75rem; color: var(--color-neutral-600); }
+.heroActions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.primaryBtn, .ghostBtn { padding: .85rem 1.6rem; border-radius: 999px; font-weight: 700; text-decoration: none;
+  transition: transform .2s, background .2s, border-color .2s, box-shadow .2s; }
+.primaryBtn { background: var(--color-brand); color: var(--color-white); }
+.primaryBtn:hover { background: var(--color-brand-dark); transform: translateY(-2px); box-shadow: var(--shadow); }
+.ghostBtn { background: var(--color-white); color: var(--color-ink); border: 1.5px solid var(--color-neutral-300); }
+.ghostBtn:hover { border-color: var(--color-brand); color: var(--color-brand-dark); transform: translateY(-2px); }
+.primaryBtn:focus-visible, .ghostBtn:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+
+/* ---------- Illustrated map ---------- */
+.mapArt { position: relative; max-width: 520px; width: 100%; justify-self: center; animation: rise .8s ease both; }
+.mapSvg { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: var(--shadow); }
+.mapBg { fill: var(--color-neutral-100); }
+.block { fill: var(--color-white); stroke: var(--color-neutral-300); stroke-width: 1.5; }
+.route { fill: none; stroke: var(--color-brand); stroke-width: 4; stroke-linecap: round;
+  stroke-dasharray: 2 12; animation: march 1.4s linear infinite; }
+.startDot { fill: var(--color-white); stroke: var(--color-brand); stroke-width: 4; }
+.pin { fill: var(--color-brand); }
+.pinHole { fill: var(--color-white); }
+.ring { fill: none; stroke: var(--color-brand); stroke-width: 3; transform-box: fill-box;
+  transform-origin: center; animation: pulse 2.6s ease-out infinite; }
+.ringLate { animation-delay: 1.3s; }
+.chip { position: absolute; left: 6%; bottom: -1.2rem; right: 6%; background: var(--color-white);
+  border: 1px solid var(--color-neutral-100); border-left: 4px solid var(--color-brand);
+  border-radius: 14px; padding: .8rem 1rem; font-size: .85rem; line-height: 1.45; font-weight: 600;
+  box-shadow: var(--shadow); animation: float 5s ease-in-out infinite alternate; }
+
+/* ---------- Content grid ---------- */
+.grid { max-width: 1120px; margin: 0 auto; padding: 4rem 1.5rem 4rem; display: grid;
+  grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 900px) { .grid { grid-template-columns: 5fr 7fr; gap: 2rem; align-items: start; } }
+
+.info { display: grid; gap: 1rem; }
+.card { display: flex; gap: 1rem; background: var(--color-white); border: 1px solid var(--color-neutral-100);
+  border-radius: var(--radius); padding: 1.25rem 1.4rem; box-shadow: var(--shadow);
+  transition: transform .25s ease, border-color .25s ease; animation: rise .7s ease both; }
+.card:hover { transform: translateY(-3px); border-color: var(--color-brand); }
+.card h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--color-neutral-600); margin: 0 0 .35rem; }
+.card p { margin: 0 0 .2rem; line-height: 1.55; }
+.card a { color: var(--color-brand-dark); font-weight: 600; text-decoration: none; }
+.card a:hover { text-decoration: underline; }
+.icon { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--color-brand-soft); color: var(--color-brand); transition: background .25s, color .25s; }
+.card:hover .icon { background: var(--color-brand); color: var(--color-white); }
+
+.socials { display: flex; flex-wrap: wrap; gap: .5rem; }
+.socials a { padding: .5rem .95rem; border-radius: 999px; background: var(--color-white);
+  border: 1px solid var(--color-neutral-300); color: var(--color-ink); font-size: .9rem; font-weight: 600;
+  text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.socials a:hover { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-white); }
+.socials a:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+.notice { background: var(--color-brand-soft); padding: 1rem; border-radius: 12px; margin: 0; }
+
+/* ---------- Form ---------- */
+.formCard { background: var(--color-white); border-radius: calc(var(--radius) + 6px); padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow); border: 1px solid var(--color-neutral-100); animation: rise .8s ease both;
+  scroll-margin-top: 1.5rem; }
+.formCard h2 { margin: 0 0 1.5rem; font-size: 1.5rem; font-weight: 800; }
+.formCard h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px;
+  background: var(--color-brand); margin-top: .6rem; }
+.form { display: grid; gap: 1.1rem; }
+.row { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .row { grid-template-columns: 1fr 1fr; } }
+.field { display: grid; gap: .4rem; }
+.field label { font-size: .85rem; font-weight: 600; }
+.field input, .field select, .field textarea { font: inherit; padding: .85rem 1rem; border-radius: 12px;
+  border: 1.5px solid var(--color-neutral-300); background: var(--color-neutral-50); color: var(--color-ink);
+  transition: border-color .2s, box-shadow .2s, background .2s; width: 100%; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; background: var(--color-white);
+  border-color: var(--color-brand); box-shadow: 0 0 0 4px var(--color-brand-soft); }
+.field [aria-invalid="true"] { border-color: var(--color-brand); background: var(--color-brand-soft); }
+.error { color: var(--color-brand-dark); font-size: .82rem; font-weight: 600; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.button { justify-self: start; padding: .95rem 2.2rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--color-brand); color: var(--color-white); font: inherit; font-weight: 700;
+  transition: transform .2s, background .2s, box-shadow .2s; }
+.button:hover:not(:disabled) { background: var(--color-brand-dark); transform: translateY(-2px); box-shadow: var(--shadow); }
+.button:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+.button:disabled { opacity: .6; cursor: progress; }
+.success, .failure { margin: 0; padding: .9rem 1rem; border-radius: 12px; font-weight: 500; }
+.success { background: var(--color-neutral-100); color: var(--color-ink); border-left: 4px solid var(--color-brand); }
+.failure { background: var(--color-brand-soft); color: var(--color-ink); border: 1px solid var(--color-brand); }
+
+/* ---------- Google map ---------- */
+.mapSection { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+.map { display: block; width: 100%; height: 420px; border: 0; border-radius: calc(var(--radius) + 6px);
+  box-shadow: var(--shadow); filter: grayscale(1) contrast(1.05); transition: filter .4s ease; }
+.map:hover { filter: none; }
+
+/* ---------- Animations ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes march { to { stroke-dashoffset: -14; } }
+@keyframes pulse { from { transform: scale(.6); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes float { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .heroText, .mapArt, .card, .formCard, .icon, .button, .primaryBtn, .ghostBtn, .socials a,
+  .route, .ring, .chip, .map, .field input, .field select, .field textarea {
+    animation: none;
+    transition: none;
+  }
+}

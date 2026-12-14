@@ -1,0 +1,19 @@
+/* Techsche brand colours, taken from the official logo.
+   Change colours ONLY here; every page uses these variables. */
+:root {
+  --color-brand: #ec1b34;                                              /* Techsche red */
+  --color-brand-dark: color-mix(in srgb, var(--color-brand) 82%, black); /* darker red for hover/links */
+  --color-brand-soft: color-mix(in srgb, var(--color-brand) 8%, white);  /* very light red tint */
+
+  --color-white: #ffffff;
+
+  /* Neutrals */
+  --color-ink: #16181d;         /* main text */
+  --color-neutral-50: #f7f7f8;  /* page background */
+  --color-neutral-100: #eeeff1;
+  --color-neutral-300: #d6d8dc; /* borders */
+  --color-neutral-600: #5b606b; /* secondary text */
+
+  --radius: 18px;
+  --shadow: 0 18px 50px -22px color-mix(in srgb, var(--color-brand) 40%, transparent);
+}
